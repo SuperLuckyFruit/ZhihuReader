@@ -1,38 +1,66 @@
 <p align="center">
-  <img src="extension/icons/sudu-128.png" width="76" height="76" alt="Sudu Reader icon">
+  <img src="extension/icons/sudu-128.png" width="76" height="76" alt="ZhihuReader icon">
 </p>
-<h1 align="center">Sudu Reader · 素读</h1>
+<h1 align="center">ZhihuReader · 素读</h1>
 <p align="center">Adjust text size, column width and sidebars on Zhihu, with an in-page outline for long answers.</p>
 <p align="center">
-  <a href="#installation">Installation</a> · <a href="#features">Features</a> · <a href="#usage">Usage</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy-and-permissions">Privacy</a> · <a href="#faq">FAQ</a> · <a href="#contributing">Contributing</a> · <a href="README.md">简体中文</a>
+  <a href="#browser-guide">Browser guide</a> · <a href="#features">Features</a> · <a href="#usage">Usage</a> · <a href="#how-it-works">How it works</a> · <a href="#privacy-and-permissions">Privacy</a> · <a href="#faq">FAQ</a> · <a href="#contributing">Contributing</a> · <a href="README.md">简体中文</a>
 </p>
 <p align="center">
-  <a href="https://github.com/SuperLuckyFruit/sudu-reader/releases/download/v1.6.2/sudu-reader-1.6.2.zip"><strong>Download v1.6.2</strong></a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT</a>
+  <a href="https://github.com/SuperLuckyFruit/ZhihuReader/releases/download/v1.6.2/sudu-reader-1.6.2.zip"><strong>Download v1.6.2</strong></a> · <a href="CHANGELOG.md">Changelog</a> · <a href="LICENSE">MIT</a>
 </p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/preview-dark.png">
-  <img src="docs/images/preview-light.png" alt="An answer with its outline on the left and the Sudu Reader toolbar popup on the right.">
+  <img src="docs/images/preview-light.png" alt="An answer with its outline on the left and the ZhihuReader toolbar popup on the right.">
 </picture>
 
 <sub>This example uses fictional content and the extension's styles. The controls are in Simplified Chinese. [Light preview](docs/images/preview-light.png) · [Dark preview](docs/images/preview-dark.png)</sub>
 
 Keep the homepage navigation, hide related links while reading, and collapse a long image without losing the next paragraph. Each page type has its own sidebar preferences.
 
-## Installation
+<a name="installation"></a>
 
-Sudu Reader is a Manifest V3 extension for desktop Chromium browsers with modern CSS support. It has been tested in Ego. You can load it manually in Chrome or Edge.
+## Browser guide
 
-1. Download `sudu-reader-1.6.2.zip` from [Releases](https://github.com/SuperLuckyFruit/sudu-reader/releases/latest) and extract it to a permanent folder.
-2. Open `chrome://extensions/` in Chrome or Ego, or `edge://extensions/` in Edge.
-3. Turn on **Developer mode**, select **Load unpacked**, then choose the folder that directly contains `manifest.json`.
-4. Pin the green book icon to the toolbar. Refresh open Zhihu tabs and click the icon to adjust your settings.
+The popup is in Simplified Chinese. This desktop Chromium extension uses Manifest V3. Ego has been tested directly. The Chrome and Edge steps below follow their official documentation. Use a recent browser version.
 
-If you downloaded the source from **Code → Download ZIP**, select the [`extension/`](extension/) subfolder. No build or package manager is needed.
+### 1. Download and extract
 
-**Updates**　Replace the files in the same folder, reload the extension on the extensions page, then refresh your Zhihu tabs. Keeping the existing installation and path preserves your preferences.
+Download **`sudu-reader-1.6.2.zip`** from [Releases](https://github.com/SuperLuckyFruit/ZhihuReader/releases/latest). Version 1.6.2 retains its original filename after the rename to ZhihuReader.
 
-[Chrome instructions](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) · [Edge instructions](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading)
+| Download | Folder to select |
+| --- | --- |
+| The `sudu-reader-1.6.2.zip` release asset | The extracted folder containing `manifest.json` at its top level |
+| Code → Download ZIP or Source code | The [`extension/`](extension/) subfolder inside the extracted repository |
+
+No build step is needed. Keep that folder in a permanent location so your browser can continue loading it.
+
+### 2. Load the extension and pin the icon
+
+Paste the address for your browser into the address bar and press Enter.
+
+| Browser | Extensions page | Install | Find the icon |
+| --- | --- | --- | --- |
+| [Chrome](https://developer.chrome.com/docs/extensions/get-started/tutorial/hello-world#load-unpacked) | `chrome://extensions/` | Turn on **Developer mode** at the top right and click **Load unpacked** | Open the puzzle-piece menu and pin **素读** |
+| [Edge](https://learn.microsoft.com/en-us/microsoft-edge/extensions/getting-started/extension-sideloading) | `edge://extensions/` | Turn on **Developer mode** in the sidebar and click **Load unpacked** | Find **素读** in Extensions and select **Show in toolbar** |
+| Ego | `chrome://extensions/` | Enable **开发者模式** and click **加载未打包的扩展程序** | Open **素读 → 详情** and enable **固定到工具栏** |
+
+Select the folder from step 1. Once **素读** appears as enabled, refresh any Zhihu tabs that were already open.
+
+### 3. Try the popup
+
+1. Open a Zhihu question and click the green book in the browser toolbar. A popup opens in place.
+2. Under **阅读排版**, change the text size from 16 px to 18 px. The answer updates and the choice is saved automatically.
+3. Follow the [illustrated width guide](#widen-the-reading-column) to widen the column. To pause, use the switch at the top right of the popup. Switching it back on restores your choices.
+
+**Missing icon?** Open **素读** from the browser's extensions menu. In Ego you can also use **素读 → 详情 → 扩展程序选项**.
+
+### Updates and troubleshooting
+
+- **Update manually.** Extract the new release into the original folder with `manifest.json` in the same location. Reload the extension on the extensions page, then refresh Zhihu. Keep the current installation.
+- **Manifest missing.** Extract the ZIP first. If the folder contains the README and project files, select its `extension/` subfolder.
+- **No visible changes.** Check both the browser's extension switch and the popup switch, confirm access to the current Zhihu site, then refresh. Temporarily pause other Zhihu styling extensions to check for conflicts.
 
 ## Features
 
@@ -60,12 +88,14 @@ If you downloaded the source from **Code → Download ZIP**, select the [`extens
 2. Under **阅读排版**, enable **右栏收起时居中正文** (center when the right sidebar is collapsed).
 3. Select a maximum width of 800, 1040 or 1280 px. Narrow windows retain side margins.
 
-Choose **仅相关问题** to keep related questions when available. The sidebar collapses when there are none. Answers and articles also support native text size, 16 px or 18 px.
+![Hide the question sidebar, enable centering and choose 1280 px.](docs/images/reading-width.png)
+
+The **设置右栏** shortcut in the Reading tab takes you straight to sidebar controls. The initial width is 1040 px. Choose **仅相关问题** to keep related questions when available. The sidebar collapses when there are none. Answers and articles also support native text size, 16 px or 18 px.
 
 ### Navigate a long answer
 
 - On answers with a native outline, open **目录** to jump to a heading. The outline follows your scroll in a wide margin. In a narrow window it moves above the answer, with optional **返回目录** links beside headings.
-- Enable **将大图折叠为缩略图** under **目录与图片** to show thumbnails. Open a tall image, scroll down, then click **收起图片** to collapse it. Sudu Reader tries to keep the next paragraph in place.
+- Enable **将大图折叠为缩略图** under **目录与图片** to show thumbnails. Open a tall image, scroll down, then click **收起图片** to collapse it. ZhihuReader tries to keep the next paragraph in place.
 - Image sizing caps a picture at its loaded width. Zhihu's full-size viewer remains available.
 
 ### Temporarily hide distractions
@@ -96,13 +126,9 @@ An answer needs its own Zhihu outline. Bold paragraphs alone do not create one.
 
 Use the switch in the top-right corner of the popup. Your choices are retained.
 
-**Why does an old tab still show the previous version?**
-
-Check the loaded folder and version, reload the extension and refresh that tab. Updates are manual.
-
 ## Contributing
 
-[Report a bug](https://github.com/SuperLuckyFruit/sudu-reader/issues/new?template=bug_report.md) or [suggest a feature](https://github.com/SuperLuckyFruit/sudu-reader/issues/new?template=feature_request.md). Include the browser, viewport width, page type and relevant settings. Redact accounts, messages and private links from screenshots. See the [contribution guide](CONTRIBUTING.md#english) for checks and packaging.
+[Report a bug](https://github.com/SuperLuckyFruit/ZhihuReader/issues/new?template=bug_report.md) or [suggest a feature](https://github.com/SuperLuckyFruit/ZhihuReader/issues/new?template=feature_request.md). Include the browser, viewport width, page type and relevant settings. Redact accounts, messages and private links from screenshots. See the [contribution guide](CONTRIBUTING.md#english) for checks and packaging.
 
 ## License
 

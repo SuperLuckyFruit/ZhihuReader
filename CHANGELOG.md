@@ -1,6 +1,6 @@
 # 更新记录 · Changelog
 
-## [1.6.2](https://github.com/SuperLuckyFruit/sudu-reader/releases/tag/v1.6.2)
+## [1.6.2](https://github.com/SuperLuckyFruit/ZhihuReader/releases/tag/v1.6.2)
 
 首个公开发行版。已在 Ego 的桌面环境中验证。下列行为也会受知乎页面结构和异步内容影响。
 

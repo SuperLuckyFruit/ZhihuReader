@@ -23,7 +23,7 @@
 
 ## English
 
-Sudu Reader 1.6.2 runs on all HTTPS paths of `zhihu.com`, `www.zhihu.com` and `zhuanlan.zhihu.com`. It reads the DOM, interface labels, headings, image dimensions and scroll positions locally. The optional focus-mode search filter checks if the search field is empty. It does not erase search history.
+ZhihuReader 1.6.2 runs on all HTTPS paths of `zhihu.com`, `www.zhihu.com` and `zhuanlan.zhihu.com`. It reads the DOM, interface labels, headings, image dimensions and scroll positions locally. The optional focus-mode search filter checks if the search field is empty. It does not erase search history.
 
 The sole API permission, `storage`, saves preferences in `chrome.storage.local`. There is no sync, analytics, advertising SDK, remote code or upload endpoint. The extension keeps reading anchors in the current document only. It does not store articles, search terms, account details, browsing history or reading progress across sessions.
 
