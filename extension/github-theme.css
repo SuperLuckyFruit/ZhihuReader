@@ -1,0 +1,685 @@
+html[data-sudu-github-style] {
+  --sudu-canvas: #f6f8fa;
+  --sudu-paper: #fff;
+  --sudu-panel: #f6f8fa;
+  --sudu-ink: #24292f;
+  --sudu-muted: #576574;
+  --sudu-line: #d8dee4;
+  --sudu-link: #185c9e;
+  --sudu-label: #e9f2fc;
+  --sudu-green: #217046;
+  --sudu-green-hover: #195a38;
+  --sudu-bar: #24292f;
+  --sudu-bar-ink: #ecf2f8;
+  --sudu-bar-muted: #b9c6d4;
+  --sudu-bar-line: #556474;
+  --sudu-bar-field: #1a222c;
+  --sudu-focus: #71b6fe;
+  --sudu-font: "Inter", system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --sudu-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --sudu-inset: 20px;
+  --sudu-card-edge: calc(var(--sudu-inset) + 1px);
+  background-color: var(--sudu-canvas);
+}
+
+html[data-sudu-github-style][data-theme="dark"] {
+  --sudu-canvas: #14191e;
+  --sudu-paper: #1b222a;
+  --sudu-panel: #202a34;
+  --sudu-ink: #e4edf5;
+  --sudu-muted: #aebdcb;
+  --sudu-line: #3c4a58;
+  --sudu-link: #8fc7ff;
+  --sudu-label: #21394e;
+}
+
+html[data-sudu-github-style] body {
+  background-color: var(--sudu-canvas) !important;
+  font-family: var(--sudu-font);
+}
+
+/* Reserve a viewport of space for content while the server streams the
+   rest of the page. Keep vw-based breakpoints and modal scroll locks intact. */
+html[data-sudu-github-style] main.App-main:has(.Topstory-container, .QuestionPage, .Post-Main) {
+  min-block-size: calc(100vh + 1px);
+}
+
+/* The trailing spacers are streamed after the feed. In the meantime the
+   leading spacer would take all free space and push the feed to the right. */
+html[data-sudu-github-style] div:has(> aside):has(> div > div > main.App-main :is(.Topstory-container, .Post-content)) {
+  box-sizing: border-box;
+  padding-inline: var(--sudu-gap, 40px);
+  > div:empty { flex: 0 0 0px !important; }
+  > div:has(> div > main.App-main) { margin-inline: auto; }
+}
+
+/* Cover both generations of the main header and the dedicated column header. */
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) {
+  color: var(--sudu-bar-ink) !important;
+  background-color: var(--sudu-bar) !important;
+  border-block-end: 1px solid var(--sudu-bar-line);
+  box-shadow: none !important;
+}
+
+html[data-sudu-github-style] :is(.ColumnPageHeader, .ColumnHeader) a:not(.Button) {
+  color: var(--sudu-bar-ink);
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar) .PageHeader {
+  background-color: var(--sudu-bar) !important;
+}
+
+/* The article header uses a plain div for the title, outside the post column. */
+html[data-sudu-github-style] .LeanAppHeaderBar .ColumnPageHeader-content
+  > div:first-child:not(:has(button)) > div {
+  color: var(--sudu-bar-ink) !important;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@supports (width: anchor-size(width)) and (position-visibility: always) {
+  html[data-sudu-github-style] .Post-Main { anchor-name: --sudu-article; }
+
+  html[data-sudu-github-style]:has(.Post-Main) .LeanAppHeaderBar
+    .PageHeader.is-shown .ColumnPageHeader-content > div:first-child:not(:has(button)) {
+    position: fixed;
+    position-anchor: --sudu-article;
+    position-visibility: always;
+    left: anchor(left);
+    right: 110px;
+    width: auto;
+    max-width: anchor-size(width);
+    align-self: center;
+    > div { padding-inline-start: 0 !important; }
+  }
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) :is(
+  nav a, .AppHeader-TabsLink, .AppHeader-profileEntry, .PageHeader .QuestionHeader-title,
+  .PageHeader h1, a[href^="https://zhida.zhihu.com/"], a[href$="/creator"]
+),
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar) :is(
+  button[aria-label$="条通知"], button[aria-label$="条私信"],
+  div:has(> button[aria-label$="条通知"], > button[aria-label$="条私信"]) > span
+) {
+  color: var(--sudu-bar-ink) !important;
+}
+
+html[data-sudu-github-style] .LeanAppHeaderBar div:has(> a[href$="/hot"]) > a {
+  color: var(--sudu-bar-muted) !important;
+  font-size: 15px;
+
+  &:is(.is-active, :hover, :focus-visible) {
+    color: var(--sudu-bar-ink) !important;
+  }
+
+  &.is-active > div + div {
+    background: #ff9c7d !important;
+  }
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .ColumnPageHeader, .ColumnHeader) :is(nav a, .AppHeader-TabsLink) {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .ColumnPageHeader, .ColumnHeader) :is(nav a, .AppHeader-TabsLink):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) :is(
+  .SearchBar .Input-wrapper, .SearchBar .SearchBar-input
+) {
+  color: var(--sudu-bar-ink) !important;
+  background-color: var(--sudu-bar-field) !important;
+  border: 1px solid var(--sudu-bar-line) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) .SearchBar :is(input, .SearchBar-searchButton) {
+  color: var(--sudu-bar-ink) !important;
+  background-color: transparent !important;
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) .SearchBar input::placeholder {
+  color: var(--sudu-bar-muted) !important;
+}
+
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) :is(
+  .SearchBar .Input-wrapper, .SearchBar .SearchBar-input
+):focus-within {
+  border-color: var(--sudu-focus) !important;
+  outline: 1px solid var(--sudu-focus);
+}
+
+/* The title and labels form a continuous band above the discussion. */
+html[data-sudu-github-style] :is(.QuestionHeader, .QuestionHeader-footer) {
+  color: var(--sudu-ink) !important;
+  background-color: var(--sudu-panel) !important;
+  box-shadow: none !important;
+}
+
+html[data-sudu-github-style] .QuestionHeader {
+  border-block-end: 1px solid var(--sudu-line);
+}
+
+/* The h1 is already present in the streamed HTML. The site attaches
+   QuestionDescription only after the interactive page mounts. */
+html[data-sudu-github-style] .QuestionPage > :is([data-za-detail-view-path-module="QuestionDescription"], div:has(> h1)) {
+  box-sizing: border-box;
+  width: min(1024px, calc(100% - 80px));
+  margin-inline: auto;
+  padding: 18px var(--sudu-inset);
+  background: var(--sudu-paper);
+  color: var(--sudu-ink);
+  border: 1px solid var(--sudu-line);
+  border-radius: 9px;
+
+  > div:has(> .QuestionButtonGroup) {
+    margin-block-start: 14px;
+  }
+
+  .QuestionButtonGroup, .QuestionButtonGroup + div {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  .QuestionButtonGroup-invite {
+    color: var(--sudu-muted) !important;
+    border-color: var(--sudu-line) !important;
+    border-radius: 6px;
+  }
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader .QuestionHeader-title, .Post-Header .Post-Title,
+  .QuestionPage > :is([data-za-detail-view-path-module="QuestionDescription"], div) > h1) {
+  color: var(--sudu-ink) !important;
+  font-size: clamp(22px, 1.65vw, 25px);
+  line-height: 1.45;
+  font-weight: 650;
+  text-wrap: pretty;
+}
+
+html[data-sudu-github-style] :is(.Post-Header, .Post-Main, .Post-Row-Content-left) {
+  background-color: var(--sudu-paper);
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader-topics, .QuestionPage > div:has(> h1), [data-za-detail-view-path-module="QuestionDescription"]) .Tag {
+  color: var(--sudu-link) !important;
+  background-color: var(--sudu-label) !important;
+  border-radius: 5px !important;
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader-topics, .QuestionPage > div:has(> h1), [data-za-detail-view-path-module="QuestionDescription"]) .TopicLink {
+  color: inherit !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader, .PageHeader, .Post-Header, .QuestionButtonGroup) .WriteAnswerButton,
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar) :is(.SearchBar-askDropdownButton, .SearchBar-askButton) {
+  color: #fff !important;
+  background-color: var(--sudu-green) !important;
+  border-color: var(--sudu-green) !important;
+  border-radius: 6px !important;
+  font-weight: 600;
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader, .PageHeader, .Post-Header, .QuestionButtonGroup) .WriteAnswerButton:hover,
+html[data-sudu-github-style] :is(.AppHeader, .LeanAppHeaderBar) :is(.SearchBar-askDropdownButton, .SearchBar-askButton):hover {
+  background-color: var(--sudu-green-hover) !important;
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader, .PageHeader, .QuestionButtonGroup) .FollowButton {
+  color: var(--sudu-ink) !important;
+  background-color: var(--sudu-paper) !important;
+  border: 1px solid var(--sudu-line) !important;
+  border-radius: 6px !important;
+}
+
+html[data-sudu-github-style] :is(.QuestionHeader, .PageHeader, .QuestionButtonGroup) .FollowButton:where(.Button--grey, [aria-pressed="true"]) {
+  color: var(--sudu-muted) !important;
+  background-color: var(--sudu-panel) !important;
+}
+
+/* Give each discussion a single outline, including the single-answer view. */
+html[data-sudu-github-style] :is(.Question-mainColumn, .Question-sideColumn, .Topstory, .Search-container) .Card:not(.AnswerCard, .AnswersNavWrapper),
+html[data-sudu-github-style] :is(.Question-mainColumn .List-item:has(.AnswerItem), .Question-mainColumn .QuestionAnswer-content),
+html[data-sudu-github-style] .Post-content > div > div:has(.Post-Main) > div:has(> .Post-Main),
+html[data-sudu-github-style] .Topstory-mainColumn .HotList-list,
+html[data-sudu-github-style] aside nav:has(a[href$="/column-square"]):has(a[href$="/ring-feeds"], a[href$="/education/learning"]) {
+  color: var(--sudu-ink);
+  background-color: var(--sudu-paper) !important;
+  border: 1px solid var(--sudu-line) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+
+/* Remove only the decorative outline already replaced by the card borders. */
+html[data-sudu-github-style] :is(
+  aside nav:has(a[href$="/column-square"]), .Topstory-mainColumn > .WriteArea,
+  .Topstory-container > [data-za-detail-view-path-module="RightSideBar"]
+)::after {
+  border: 0 !important;
+}
+
+/* The trending module is rendered beside ordinary cards rather than inside one. */
+html[data-sudu-github-style] :is(.Question-sideColumn, .Topstory-sideColumn, [data-za-detail-view-path-module="RightSideBar"],
+  div:has(> main.App-main .Search-container) + aside,
+  .Post-content > div > div:has(.Post-Main) + div) {
+  .Card {
+    padding: 14px;
+    box-sizing: border-box;
+    max-width: 100%;
+    margin-block-end: 16px;
+    background: var(--sudu-paper);
+    border: 1px solid var(--sudu-line);
+    border-radius: 9px;
+    box-shadow: none;
+  }
+
+  .HotSearchCard {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-block-end: 16px;
+    padding: 14px;
+    color: var(--sudu-ink) !important;
+    background: var(--sudu-paper) !important;
+    border: 1px solid var(--sudu-line) !important;
+    border-radius: 7px !important;
+    box-shadow: none !important;
+  }
+
+  .HotSearchCard-header {
+    border-block-end: 1px solid var(--sudu-line);
+    padding-block-end: 10px;
+  }
+
+  .HotSearchCard-title {
+    color: var(--sudu-ink) !important;
+    font-weight: 650;
+  }
+
+  :is(.HotSearchCard-change, .HotSearchCard-heat, .HotSearchCard-header .ZDI--FireFill24) {
+    color: var(--sudu-muted) !important;
+  }
+
+  .HotSearchCard-header .ZDI--FireFill24 path {
+    fill: currentColor;
+  }
+
+  .HotSearchCard-itemLink {
+    color: var(--sudu-ink) !important;
+  }
+
+  .HotSearchCard-itemLink:hover {
+    color: var(--sudu-link) !important;
+    text-decoration: underline;
+  }
+
+  .HotSearchCard-dot {
+    background-color: var(--sudu-line) !important;
+  }
+
+  .HotSearchCard-tag {
+    color: var(--sudu-muted) !important;
+    background-color: var(--sudu-panel) !important;
+    border: 1px solid var(--sudu-line) !important;
+    border-radius: 4px !important;
+  }
+
+  footer {
+    color: var(--sudu-muted) !important;
+    font-size: 12px;
+  }
+
+  footer a:not(.Button) {
+    color: var(--sudu-muted) !important;
+  }
+
+  footer a:not(.Button):hover {
+    color: var(--sudu-link) !important;
+    text-decoration: underline;
+  }
+}
+
+html[data-sudu-github-style] .Question-mainColumn :is(.AnswersNavWrapper, .AnswerCard),
+html[data-sudu-github-style] .Post-content > div > div:has(.Post-Main) {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-sudu-github-style] .Question-mainColumn .List-header {
+  background-color: var(--sudu-paper) !important;
+  padding-inline: var(--sudu-inset);
+  border: 1px solid var(--sudu-line);
+  border-radius: 7px;
+  margin-block: 0 12px;
+}
+
+html[data-sudu-github-style] :is(
+  .Question-mainColumn .List-item:has(.AnswerItem), .Question-mainColumn .QuestionAnswer-content,
+  .SearchMain .SearchResult-Card:has(.ContentItem),
+  .Topstory-mainColumn .TopstoryItem, .Topstory-mainColumn .HotList-list,
+  .Post-content > div > div:has(.Post-Main) > div:has(> .Post-Main)
+) {
+  padding-inline: var(--sudu-inset) !important;
+  margin-block-end: 12px;
+}
+
+html[data-sudu-github-style] .Topstory-mainColumn .TopstoryItem {
+  padding-block: 17px 10px;
+}
+
+html[data-sudu-github-style] :is(.TopstoryItem, .SearchResult-Card) .ContentItem-title {
+  color: var(--sudu-ink);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+html[data-sudu-github-style] :is(.TopstoryItem, .SearchResult-Card) .RichContent.is-collapsed {
+  line-height: 1.75;
+}
+
+html[data-sudu-github-style] :is(.TopstoryItem, .SearchResult-Card) .RichContent.is-collapsed .ContentItem-actions {
+  margin-block-start: 12px;
+}
+
+html[data-sudu-github-style] .Question-mainColumn .AnswerItem-authorInfo {
+  border-block-end: 1px solid var(--sudu-line);
+  padding-block-end: 12px;
+}
+
+/* The vote summary arrives after the text. Its 20px line has 12px of
+   space on either side. Stop reserving space as soon as its div arrives. */
+html[data-sudu-initial] {
+  .Question-mainColumn .AnswerItem:has(> meta[itemprop="upvoteCount"][content]:not([content="0"], [content=""]))
+    > .ContentItem-meta:has(> .AnswerItem-authorInfo:last-of-type, > div:last-of-type a[href*="/column/"])::after,
+  .Post-Header:has(> .Post-Author:last-of-type ~ span:empty)::after {
+    display: block;
+    content: "";
+    block-size: 44px;
+  }
+}
+
+/* A fixed toolbar uses its placeholder as the horizontal anchor. Keep
+   the same inset on the real buttons in both fixed and in-flow states. */
+html[data-sudu-github-style] :is(.Question-mainColumn .AnswerItem, .TopstoryItem, .SearchResult-Card) {
+  .ContentItem-actions:not(.is-fixed),
+  .RichContent-actions.is-fixed + .Sticky--holder {
+    margin-inline: calc(-1 * var(--sudu-inset)) !important;
+  }
+}
+
+html[data-sudu-github-style] .Post-Main .ContentItem-actions {
+  margin-inline: calc(-1 * var(--sudu-inset)) !important;
+}
+
+html[data-sudu-github-style] :is(.Question-mainColumn .AnswerItem, .TopstoryItem, .SearchResult-Card, .Post-Main) .ContentItem-actions {
+  container: sudu-actions / inline-size;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  padding-inline: var(--sudu-inset) !important;
+  color: var(--sudu-muted);
+  background-color: var(--sudu-panel) !important;
+  border-block-start: 1px solid var(--sudu-line);
+  border-radius: 0 0 8px 8px;
+  box-shadow: none !important;
+}
+
+/* Use the actual toolbar width, since the rails can be toggled independently. */
+@container sudu-actions (width < 680px) {
+  html[data-sudu-github-style] .ContentItem-actions > :is(.ContentItem-action, .Post-ActionMenuButton) {
+    margin-inline-start: clamp(6px, 12cqi - 58px, 24px) !important;
+  }
+}
+
+@container sudu-actions (width < 550px) {
+  html[data-sudu-github-style] .ContentItem-actions :is(.ContentItem-action, .VoteButton) {
+    font-size: 13px !important;
+  }
+  html[data-sudu-github-style] .ContentItem-actions .VoteButton {
+    padding-inline: 7px !important;
+  }
+}
+
+/* At laptop widths make room for the rails before shrinking the text. */
+@media (max-width: 1160px) {
+  html[data-sudu-github-style] {
+    --sudu-gap: clamp(12px, 16vw - 146px, 40px);
+
+    /* Profiles and roundtables put the right rail next to the main wrapper. */
+    div:has(> aside):has(> div > div > main.App-main):has(> div > aside),
+    div:has(> aside):has(> div > div > main.App-main :is(.QuestionPage, .Topstory-container, .Search-container, .Post-content, [data-za-detail-view-path-module="TopicItem"])) {
+      min-width: 0 !important;
+
+      > div:has(> div > main.App-main) {
+        min-width: 0 !important;
+        flex-shrink: 1 !important;
+      }
+
+      > div:empty:has(+ aside), > div:has(> div > main.App-main) + div:empty {
+        width: var(--sudu-gap) !important;
+      }
+    }
+
+    .Post-content > div:has(.Post-Main), .Topstory-container, .Question-mainColumn {
+      min-width: 0;
+      width: 100% !important;
+    }
+
+    div:has(+ .Search-container), .Search-container > div:has(> .SearchMain), .SearchMain {
+      width: 100% !important;
+      min-width: 0;
+    }
+
+    .SearchTabs .Tabs-item { padding-inline: 4px; }
+    .SearchTabs .Tabs-link { font-size: 14px; }
+
+    .Topstory-mainColumn,
+    main.App-main > [data-za-detail-view-path-module="TopicItem"],
+    div:has(+ .Search-container), .Search-container > div:has(> .SearchMain),
+    .QuestionPage > div:has(> .Question-sideColumn) > div:not(.Question-sideColumn),
+    .Post-content > div > div:has(.Post-Main) {
+      flex-shrink: 1 !important;
+      min-width: 0 !important;
+      padding-inline: var(--sudu-gap);
+    }
+
+    .QuestionPage > :is([data-za-detail-view-path-module="QuestionDescription"], div:has(> h1)) {
+      width: calc(100% - 2 * var(--sudu-gap));
+    }
+  }
+}
+
+@media (max-width: 1080px) {
+  html[data-sudu-github-style] :is(
+    .Question-sideColumn, .Topstory-container > [data-za-detail-view-path-module="RightSideBar"],
+    div:has(> main.App-main :is(.Search-container, [data-za-detail-view-path-module="TopicItem"])) + aside,
+    .Post-content > div > div:has(.Post-Main) + div
+  ) {
+    min-width: 0 !important;
+    width: 274px !important;
+    flex: 0 0 274px !important;
+  }
+
+  html[data-sudu-github-style] div:has(> main.App-main :is(.Search-container, [data-za-detail-view-path-module="TopicItem"])) + aside > div > div {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+/* Older top navigation uses a 1175px minimum even when the logo is hidden.
+   Let the field yield to the inbox, notifications and avatar first. */
+@media (max-width: 1210px) {
+  html[data-sudu-github-style] .QuestionWaiting {
+    max-width: 100%;
+    > .QuestionWaiting-mainColumn { max-width: calc(100% - 32px); }
+  }
+  html[data-sudu-github-style] header.AppHeader:has(.TopNavigationSearchBar) {
+    min-width: 0 !important;
+    width: 100% !important;
+    :is(div, form):has(.TopNavigationSearchBar), .TopNavigationSearchBar,
+    .SearchBar-tool, .SearchBar-tool > *, .SearchBar-input input { min-width: 0 !important; }
+    .SearchBar-searchButton { flex-shrink: 0; }
+    nav a { padding-inline: clamp(6px, 3vw - 22px, 12px) !important; }
+    .app-header-badge:has(> div) { display: none; }
+  }
+}
+
+/* The collapsed rail is only wide enough for the creation icon. */
+html[data-sudu-github-style] aside nav:has(a[href$="/column-square"]) {
+  container: sudu-left / inline-size;
+}
+@container sudu-left (width < 100px) {
+  button[aria-label="创作"] > span {
+    justify-content: center !important;
+    gap: 0 !important;
+    > span { display: none !important; }
+    > div:has(svg) { margin-inline: 0 !important; }
+  }
+}
+
+/* Learning and stories have their own fixed desktop shells. Keep the header
+   and reading text at native scale. Wrap secondary columns below the main one. */
+html[data-sudu-github-style] [class*="App-root-"]:has(> [class*="App-content-"] > [class*="App-course-"]) {
+  min-width: 0 !important;
+  [class*="TopNavBar-content-"] {
+    min-width: 0 !important;
+    > [class*="TopNavBar-searchBar-"] { min-width: 0; flex: 1 1 auto; }
+  }
+  @media (max-width: 1330px) {
+    /* Dock the tools below the banner before they overlap the last card. */
+    > [class*="CourseConsultation-corner-"] {
+      position: relative;
+      inset: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-evenly;
+      width: min(100% - 40px, 837px);
+      margin: 16px auto 0;
+      padding: 6px 12px;
+      box-sizing: border-box;
+      z-index: auto;
+      > div[style*="width"][style*="100%"]:not(:has([class*="cornerButton-"])) { display: none; }
+      [class*="CourseConsultation-cornerButton-"] {
+        flex: none;
+        min-width: 72px;
+        white-space: nowrap;
+      }
+    }
+    > [class*="App-content-"] { order: 1; }
+  }
+  @media (max-width: 1218px) {
+    [class*="TopNavBar-content-"] { padding-inline: 16px !important; }
+    [class*="TopNavBar-tab-"] { padding-inline: 9px !important; }
+    > [class*="App-banner-"] {
+      zoom: min(1, calc((100vw - 40px) / 1132px));
+    }
+    > [class*="App-content-"] {
+      max-width: calc(100% - 40px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    > [class*="App-content-"] > [class*="App-course-"] {
+      max-width: 100%;
+    }
+  }
+}
+
+html[data-sudu-github-style] [class*="index-module-page_"]:has(> header [class*="index-module-topNav_"]) {
+  min-width: 0 !important;
+  [class*="index-module-topNav_"] > [class*="index-module-content_"],
+  > main > [class*="index-module-inner_"] {
+    max-width: calc(100% - 40px);
+  }
+  > main > [class*="index-module-inner_"] {
+    flex-wrap: wrap;
+    gap: 24px;
+    @media (max-width: 1180px) { justify-content: center; }
+  }
+}
+
+/* Below this breakpoint the search widgets disappear but their flex slot remains. */
+@media (width < 922px) {
+  html[data-sudu-github-style] div:has(> main.App-main .Search-container) + aside {
+    display: none !important;
+  }
+}
+
+html[data-sudu-github-style] :is(.AnswerItem .RichContent-inner, .Post-RichText, .QuestionHeader .RichText, .QuestionRichText) {
+  color: var(--sudu-ink) !important;
+}
+
+html[data-sudu-github-style] :is(.Question-sideColumn, .RichContent-inner, .Post-RichText) a:not(.Button) {
+  color: var(--sudu-link);
+}
+
+html[data-sudu-github-style] .RichText blockquote {
+  color: var(--sudu-muted);
+  border-inline-start-color: var(--sudu-line);
+}
+
+html[data-sudu-github-style] .RichText :is(pre, code:not(pre code)) {
+  border-radius: 5px;
+  font-family: var(--sudu-mono);
+}
+
+html[data-sudu-github-style] .RichText code:not(pre code) {
+  color: var(--sudu-ink);
+  background-color: var(--sudu-label);
+  padding: 0.12em 0.32em;
+}
+
+html[data-sudu-theme-extras] :is(
+  .Select-popoverTarget:has(.Answers-select),
+  .CommentListModal > div:has(> .Modal-content),
+  .Popover-content:has(.SearchBar-menu, .SearchBar-suggest, .SearchBar-history),
+  .SearchBar .Popover-content,
+  .Modal-content:has(.Editable [role="textbox"]),
+  .Comments-container,
+  .Topstory-mainColumn .TopstoryItem
+) {
+  color: var(--sudu-ink) !important;
+  background-color: var(--sudu-paper) !important;
+  border: 1px solid var(--sudu-line) !important;
+  border-radius: 7px !important;
+}
+
+html[data-sudu-theme-extras] :is(
+  .Answers-select,
+  .Modal-content:has(.Editable [role="textbox"]) .Editable,
+  .Comments-container .Editable
+) {
+  color: var(--sudu-ink) !important;
+  background-color: var(--sudu-panel) !important;
+  border-color: var(--sudu-line) !important;
+}
+
+html[data-sudu-theme-extras] :is(
+  .Answers-select [role="option"],
+  .SearchBar-menu :is([role="option"], a, button),
+  .Question-mainColumn .List-header .Select-button
+) {
+  color: var(--sudu-ink) !important;
+}
+
+html[data-sudu-theme-extras] :is(
+  .Answers-select [role="option"], .SearchBar-menu [role="option"]
+):is(:hover, :focus-visible, [aria-selected="true"]) {
+  background-color: var(--sudu-label) !important;
+}
+
+html[data-sudu-theme-extras] .Topstory-mainColumn .TopstoryItem {
+  box-shadow: none !important;
+}
+
+html[data-sudu-theme-extras] .Topstory-mainColumn .ContentItem-title a {
+  color: var(--sudu-link);
+}

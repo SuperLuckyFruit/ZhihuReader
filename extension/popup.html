@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>素读 · 阅读设置</title>
+  <link rel="icon" href="icons/sudu-32.png">
+  <link rel="stylesheet" href="popup.css">
+  <script src="settings.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="icons/sudu.svg" alt="" width="32" height="32">
+      <h1>素读</h1>
+      <span id="version"></span>
+      <label class="master">
+        <span id="status">读取中</span>
+        <input type="checkbox" role="switch" id="enabled" aria-label="启用素读" disabled>
+      </label>
+    </header>
+    <div role="tablist" aria-label="设置分类">
+      <button type="button" role="tab" id="reading-tab" aria-controls="reading" aria-selected="true">阅读排版</button>
+      <button type="button" role="tab" id="media-tab" aria-controls="media" aria-selected="false" tabindex="-1">目录与图片</button>
+      <button type="button" role="tab" id="clean-tab" aria-controls="clean" aria-selected="false" tabindex="-1">页面精简</button>
+      <button type="button" role="tab" id="office-tab" aria-controls="office" aria-selected="false" tabindex="-1">极简办公</button>
+    </div>
+    <fieldset id="detail" disabled>
+      <section id="reading" role="tabpanel" aria-labelledby="reading-tab">
+        <h2>正文与外观</h2>
+        <div class="group">
+          <label><span>回答和文章字号</span><select id="readingSize">
+            <option value="native">网页原样</option>
+            <option value="16">舒适 · 16 px</option>
+            <option value="18">大字 · 18 px</option>
+          </select></label>
+          <label><span>GitHub 风格</span><input type="checkbox" role="switch" id="githubStyle"></label>
+          <label class="child"><span>应用到浮层和首页标题</span><input type="checkbox" role="switch" id="extendTheme"></label>
+        </div>
+        <h2>问题与回答</h2>
+        <div class="group">
+          <label><span>右栏收起时居中正文</span><input type="checkbox" role="switch" id="centerQuestion" aria-describedby="width-hint"></label>
+          <label><span>正文宽度</span><select id="readingWidth" aria-describedby="width-hint">
+            <option value="800">标准 · 800 px</option>
+            <option value="1040">宽 · 1040 px</option>
+            <option value="1280">更宽 · 1280 px</option>
+          </select></label>
+          <p id="width-hint"><span></span><button type="button" id="edit-sidebar">设置右栏</button></p>
+        </div>
+        <h2>阅读位置</h2>
+        <div class="group">
+          <label><span>调整排版时保持阅读位置</span><input type="checkbox" role="switch" id="keepReadingPosition" aria-describedby="position-hint"></label>
+          <p class="hint" id="position-hint">调整窗口、字号或侧栏时，尽量让当前文字留在原处。仅在本页生效，不记录浏览历史。</p>
+        </div>
+      </section>
+      <section id="media" role="tabpanel" aria-labelledby="media-tab" hidden>
+        <h2>回答目录</h2>
+        <div class="group">
+          <label><span>在页内展开回答目录</span><input type="checkbox" role="switch" id="inlineCatalog" aria-describedby="catalog-hint"></label>
+          <label class="child"><span>窄屏章节旁显示「返回目录」</span><input type="checkbox" role="switch" id="catalogReturn"></label>
+          <p class="hint" id="catalog-hint">左侧有空间时目录跟随滚动，空间不足时放在回答开头。仅适用于自带目录的回答。</p>
+        </div>
+        <h2>正文图片</h2>
+        <div class="group">
+          <label><span>图片居中，避免放大变糊</span><input type="checkbox" role="switch" id="limitImageWidth" aria-describedby="image-hint"></label>
+          <p class="hint" id="image-hint">以实际加载的图片宽度为上限，仍可点击查看大图。</p>
+        </div>
+        <h2>展开与收起</h2>
+        <div class="group">
+          <label><span>将大图折叠为缩略图</span><input type="checkbox" role="switch" id="foldImages"></label>
+          <label class="child"><span>浏览长图时让收起按钮跟随滚动</span><input type="checkbox" role="switch" id="quickCollapse"></label>
+          <label><span>收起图片或关闭大图时保持位置</span><input type="checkbox" role="switch" id="keepImagePosition"></label>
+        </div>
+      </section>
+      <section id="clean" role="tabpanel" aria-labelledby="clean-tab" hidden>
+        <h2>页面侧栏</h2>
+        <div class="group">
+          <table aria-label="按页面设置侧栏">
+            <thead><tr><th scope="col">页面</th><th scope="col">左侧导航</th><th scope="col">右侧栏</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">首页<small>推荐、关注、热榜<br>专栏广场、圈子</small></th>
+                <td><select id="hideHomeNav" data-hide aria-label="首页左侧导航"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+                <td><select id="hideHomeSidebar" data-hide aria-label="首页右侧栏"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+              </tr>
+              <tr>
+                <th scope="row">搜索结果</th>
+                <td><select id="hideSearchNav" data-hide aria-label="搜索结果左侧导航"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+                <td><select id="hideSearchSidebar" data-hide aria-label="搜索结果右侧栏"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+              </tr>
+              <tr>
+                <th scope="row">问题与回答</th>
+                <td><select id="hideQuestionNav" data-hide aria-label="问题与回答左侧导航"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+                <td><select id="questionSidebar" aria-label="问题与回答右侧栏">
+                  <option value="full">显示</option>
+                  <option value="compact">仅相关问题</option>
+                  <option value="hidden">隐藏</option>
+                </select></td>
+              </tr>
+              <tr>
+                <th scope="row">专栏文章</th>
+                <td><select id="hideArticleNav" data-hide aria-label="专栏文章左侧导航"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+                <td><select id="hideArticleSidebar" data-hide aria-label="专栏文章右侧栏"><option value="show">显示</option><option value="hide">隐藏</option></select></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <h2>页面内容</h2>
+        <div class="group">
+          <label><span>隐藏首页发布框</span><input type="checkbox" role="switch" id="hideHomeComposer"></label>
+          <label><span>隐藏侧栏热搜和页脚</span><input type="checkbox" role="switch" id="hideSidebarExtras"></label>
+          <label><span>隐藏右下角的看山</span><input type="checkbox" role="switch" id="hideKanshan"></label>
+        </div>
+        <h2>站点标识</h2>
+        <div class="group">
+          <label><span>隐藏知乎标志和导航品牌名</span><input type="checkbox" role="switch" id="hideLogo"></label>
+          <label class="child"><span>知学堂推广图悬停时显示</span><input type="checkbox" role="switch" id="quietCourseCovers"></label>
+          <label><span>标签页使用文档图标</span><input type="checkbox" role="switch" id="maskIcon"></label>
+        </div>
+      </section>
+      <section id="office" role="tabpanel" aria-labelledby="office-tab" hidden>
+        <div class="group preset">
+          <label><span>极简办公模式</span><input type="checkbox" role="switch" id="officeMode" aria-describedby="office-hint"></label>
+          <p class="hint" id="office-hint">临时收起容易分心的内容。关闭后，页面恢复到「页面精简」里的设置。</p>
+        </div>
+        <h2>开启时隐藏</h2>
+        <div class="group">
+          <label><span>消息和私信的未读角标</span><input type="checkbox" role="switch" id="officeBadges"></label>
+          <label><span>搜索框热词和空框时的历史记录</span><input type="checkbox" role="switch" id="officeSearch"></label>
+          <label><span>导航和侧栏的创作入口</span><input type="checkbox" role="switch" id="officeCreator"></label>
+          <label><span>首页发布框</span><input type="checkbox" role="switch" id="officeComposer"></label>
+          <label><span>侧栏「大家都在搜」</span><input type="checkbox" role="switch" id="officeHot"></label>
+        </div>
+        <p class="hint note">可提前选好要隐藏的内容。保留消息和私信按钮、输入后的搜索联想，以及原来的标签页标题。</p>
+      </section>
+    </fieldset>
+    <p id="error" role="alert" hidden></p>
+  </main>
+</body>
+</html>

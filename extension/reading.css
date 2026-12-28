@@ -1,0 +1,475 @@
+/* Keep the page measurable while waiting for preferences. No fade or fixed
+   delay: the marker is removed in the same turn that applies the layout. */
+html[data-sudu-starting] :is(
+  .AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader, main.App-main,
+  aside:has(nav a[href$="/column-square"]), .GlobalLeftSideBar
+) {
+  visibility: hidden !important;
+}
+
+/* Only match site chrome. An article may itself contain a logo or link to Zhihu. */
+html[data-sudu-hide-logo] :is(
+  .AppHeader-logo,
+  .AppHeader-zhihuLogo,
+  .AppHeader a[aria-label="知乎"],
+  .LeanAppHeaderBar a[aria-label="知乎"],
+  [class*="TopNavBar-content-"] > a[class*="TopNavBar-logo-"],
+  header [class*="index-module-topNav_"] [class*="index-module-logoBtn_"]:has(> svg[viewBox="0 0 61 29"]),
+  .ColumnPageHeader-logo,
+  .ColumnHeader-logo,
+  .SignFlowHomepage-logo,
+  .SignFlowHeader-logo,
+  .SignFlowHeader .ZhihuLogo
+),
+html[data-sudu-hide-logo] :is(header, [role="banner"], .AppHeader, .ColumnPageHeader, .ColumnHeader, .Post-Header, .PageHeader)
+  :is(.ZhihuLogo, .Zi--Logo, .Zi--ZhihuLogo, .ZDI--ZhihuLogo, [aria-label="知乎首页"], img[alt="知乎"], img[alt="知乎 LOGO" i], img[alt="Zhihu logo" i]),
+html[data-sudu-hide-logo] :is(header, [role="banner"], .AppHeader, .ColumnPageHeader, .ColumnHeader, .Post-Header, .PageHeader)
+  :is(a[href="/"], a[href="//www.zhihu.com"], a[href="//www.zhihu.com/"], a[href="https://www.zhihu.com"], a[href="https://www.zhihu.com/"])
+  > svg:only-child {
+  display: none !important;
+}
+
+/* Keep the jump target and answer text in search results. The wordmark is an
+   SVG with no accessible text, in a sibling of the summary link. */
+html[data-sudu-hide-logo] .SearchMain
+  div:has(> div > [data-testid="Button:zhida_message_block_jump_entrance_top"])
+  > div:first-child:has(svg[viewBox="0 0 73 20"]) {
+  > div:has(svg[viewBox="0 0 73 20"]) { display: none !important; }
+  &::before {
+    content: "AI 摘要";
+    color: var(--sudu-ink, inherit);
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+
+html[data-sudu-hide-logo] [class*="TopNavBar-content-"] {
+  > [class*="TopNavBar-inner-"] { margin-left: 0 !important; }
+
+  [class*="TopNavBar-tab-"] a:is([href="https://zhida.zhihu.com"], [href$="/education/learning"]) {
+    font-size: 0 !important;
+    > svg, > span { display: none !important; }
+    &::before { content: "直答"; font-size: 15px; }
+    &[href$="/education/learning"]::before { content: "知学堂"; }
+  }
+}
+
+/* The About menu is portalled under body. Identify its group by the three
+   neighboring destinations and preserve the original links and focus targets. */
+html[data-sudu-hide-logo] {
+  div:first-child:has(+ div > a[href="/term/privacy"] + a[href="/term/zhihu-terms"] + a[href$="/app/"]) {
+    font-size: 0 !important;
+    &::before { content: "关于本站"; font-size: 16px; }
+  }
+  div:has(> a[href="/term/privacy"] + a[href="/term/zhihu-terms"] + a[href$="/app/"]) > a {
+    &[href="/term/privacy"], &[href="/term/zhihu-terms"], &[href$="/app/"] {
+      font-size: 0 !important;
+      &::before { font-size: 15px; }
+    }
+    &[href="/term/privacy"]::before { content: "个人信息保护指引"; }
+    &[href="/term/zhihu-terms"]::before { content: "用户协议"; }
+    &[href$="/app/"]::before { content: "下载客户端"; }
+  }
+}
+
+/* Only annotate exact UI labels, leaving titles and bylines untouched. */
+html[data-sudu-hide-logo] [data-sudu-ui-label] {
+  font-size: 0 !important;
+  &::before {
+    content: attr(data-sudu-ui-label);
+    font-size: var(--sudu-ui-size, 14px);
+  }
+}
+button[data-square-project-id] [data-sudu-ui-label] { --sudu-ui-size: 12px; }
+.Profile-sideColumnItemIncludedText [data-sudu-ui-label] { --sudu-ui-size: 15px; }
+[class*="index-contactCard-"] [data-sudu-ui-label] { --sudu-ui-size: 18px; }
+
+/* Learning promotions contain wordmarks baked into the artwork. Keep the
+   original links, captions, dimensions and hover/focus behavior. */
+@media (hover: hover) {
+  html[data-sudu-quiet-covers] :is(
+    [class*="App-banner-"] [class*="index-banner-"]:has(> [class*="CarouselBanner-root-"]),
+    [class*="App-course-"] :is([class*="index-goodCourseCard-"], [class*="index-learnCard-"],
+      [class*="index-courseCard-"]) > [class*="index-img-"]
+  ):not(:hover, :focus-within, :focus-visible *) {
+    background: var(--sudu-panel, #f6f8fa);
+    border-radius: 10px;
+    > img, > [class*="CarouselBanner-root-"] img {
+      filter: blur(14px);
+      opacity: .12;
+    }
+    &::after {
+      content: "悬停查看封面";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      color: var(--sudu-ink, #24292f);
+      pointer-events: none;
+    }
+    &[class*="index-banner-"]::after {
+      content: "悬停查看课程推荐";
+      font-size: 18px;
+    }
+  }
+}
+
+/* Restrict hiding to site UI, including the collapsed icon rail on laptops. */
+html[data-sudu-hide-nav] :is(
+  aside:has(nav a[href$="/column-square"]):has(nav a[href$="/ring-feeds"], nav a[href$="/education/learning"]),
+  .GlobalLeftSideBar, [data-za-detail-view-path-module="LeftSideBar"]
+),
+html[data-sudu-hide-kanshan] .CornerButtons--kanshan .CornerAnimayedFlex--kanshanEntry,
+html[data-sudu-hide-composer] .Topstory-mainColumn > .WriteArea,
+html[data-sudu-hide-sidebar-extras] :is(
+  .Topstory-sideColumn, .Question-sideColumn, [data-za-detail-view-path-module="RightSideBar"],
+  div:has(> main.App-main .Search-container) + aside,
+  .Post-content > div > div:has(.Post-Main) + div
+) :is(.HotSearchCard, footer, .Footer),
+html[data-sudu-hide-home-sidebar] .Topstory-container > :is(
+  .Topstory-sideColumn, [data-za-detail-view-path-module="RightSideBar"]
+),
+html[data-sudu-hide-search-sidebar] div:has(> main.App-main .Search-container) + aside,
+html[data-sudu-hide-search-sidebar] .Search-container > .Search-sideColumn,
+html[data-sudu-hide-article-sidebar] .Post-content > div > div:has(.Post-Main) + div,
+html[data-sudu-hide-article-sidebar] .Post-content > .Post-Row-Content-right {
+  display: none !important;
+}
+
+/* Hide the badge beside the bell/envelope, leaving both buttons usable. */
+html[data-sudu-office-badges] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader)
+  :is(button[aria-label$="条通知"], button[aria-label$="条消息"], button[aria-label$="条私信"])
+    > div:first-child > svg + div,
+html[data-sudu-office-badges] .AppHeader :is(.AppHeader-notifications, .AppHeader-messages) .AppHeader-badge,
+html[data-sudu-office-creator] :is(.LeanAppHeaderBar, .AppHeader, .ColumnPageHeader, .ColumnHeader, [class*="TopNavBar-content-"])
+  a:is([href$="/creator"], [href$="/creator/"]),
+html[data-sudu-office-creator] aside nav .Popover:has(> button[aria-label="创作"]),
+html[data-sudu-office-creator] [class*="index-module-sideColumn_"] > [class*="index-module-authorPlatform_"],
+html[data-sudu-office-creator] :is(.Topstory-sideColumn, .Question-sideColumn, [data-za-detail-view-path-module="RightSideBar"])
+  :is(.CreatorEntrance, div:has(> .CreatorEntrance:only-child),
+    .New-KfeCollection-CreateSaltCard, .Card:has(> .New-KfeCollection-CreateSaltCard:only-child)),
+html[data-sudu-office-hot] :is(
+  .Topstory-sideColumn, .Question-sideColumn, .Search-sideColumn, [data-za-detail-view-path-module="RightSideBar"],
+  div:has(> main.App-main .Search-container) + aside, .Post-content > div > div:has(.Post-Main) + div
+) .HotSearchCard,
+html[data-sudu-office-search] .SearchBar-menuContainer:has(.SearchBar-noValueMenu) {
+  display: none !important;
+}
+
+/* Never change the input's value or the site's live search suggestions. */
+html[data-sudu-office-search] :is(.AppHeader, .LeanAppHeaderBar, .ColumnPageHeader, .ColumnHeader) .SearchBar {
+  input::placeholder { opacity: 0 !important; }
+  .SearchBar-input:has(> input:placeholder-shown):not(:focus-within)::before {
+    content: "搜索";
+    position: absolute;
+    inset-inline-start: 12px;
+    align-self: center;
+    font-size: 14px;
+    color: var(--sudu-bar-muted, #637389);
+    pointer-events: none;
+  }
+}
+
+/* Search mounts its right rail alongside main. Keep the filters above
+   the same column as the results when the rail is closed. */
+html[data-sudu-hide-search-sidebar] div:has(> main.App-main .Search-container) {
+  flex: 0 1 800px !important;
+  min-width: 0;
+  margin-inline: auto;
+
+  :is(div:has(+ .Search-container), .Search-container > div:has(> .SearchMain), .SearchMain) {
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  :is(div:has(+ .Search-container), .Search-container > div:has(> .SearchMain)) {
+    padding-inline: 0 !important;
+  }
+}
+
+html[data-sudu-hide-home-sidebar] .Topstory-mainColumn,
+html[data-sudu-hide-article-sidebar] .Post-content > div > div:has(.Post-Main) {
+  box-sizing: border-box;
+  width: min(100%, 800px) !important;
+  padding-inline: 0 !important;
+  margin-inline: auto !important;
+  min-width: 0 !important;
+}
+
+/* At its tablet breakpoint Zhihu reserves 1042px even for one column. */
+html:is([data-sudu-hide-home-sidebar], [data-sudu-hide-search-sidebar], [data-sudu-hide-article-sidebar],
+  [data-sudu-hide-question-sidebar], [data-sudu-center-question])
+  div:has(> aside):has(> div > div > main.App-main) {
+  min-width: 0 !important;
+
+  > div:has(> div > main.App-main) {
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+  }
+}
+
+/* Don't replace Zhihu's own line counts for clipped descriptions and previews. */
+html[data-sudu-text-size] {
+  --sudu-text: 16px;
+
+  &[data-sudu-text-size="18"] {
+    --sudu-text: 18px;
+  }
+
+  :is(.Question-mainColumn .AnswerItem .RichContent:not(.is-collapsed) .RichContent-inner .RichText,
+      .Post-Main .Post-RichText) {
+    font-size: var(--sudu-text) !important;
+    line-height: 1.8 !important;
+    overflow-wrap: anywhere;
+
+    > p:not(:last-child) {
+      margin-block-end: 1em;
+    }
+  }
+}
+
+html[data-sudu-compact-question-sidebar] :is(
+  .Question-sideColumn, .QuestionPage [data-za-detail-view-path-module="RightSideBar"]
+) {
+  :is(.HotSearchCard, footer, .Footer, .CreatorEntrance, .Question-sideColumnAdContainer),
+  .Card:not([data-za-detail-view-path-module="RelatedQuestions"]):not(:has(
+    .SimilarQuestions-list,
+    a:is([href^="/question/"], [href^="https://www.zhihu.com/question/"], [href^="https://zhihu.com/question/"], [href^="//www.zhihu.com/question/"])
+  )) {
+    display: none !important;
+  }
+}
+
+/* Compact mode also closes the column when the page has no related questions.
+   Reevaluate via selectors when Zhihu loads or replaces that card. */
+html:is(
+  [data-sudu-hide-question-sidebar],
+  [data-sudu-compact-question-sidebar]:not(:has(
+    :is(.Question-sideColumn, .QuestionPage [data-za-detail-view-path-module="RightSideBar"])
+      :is([data-za-detail-view-path-module="RelatedQuestions"], .SimilarQuestions-list, a:is(
+        [href^="/question/"], [href^="https://www.zhihu.com/question/"],
+        [href^="https://zhihu.com/question/"], [href^="//www.zhihu.com/question/"]
+      )):not(:is(.HotSearchCard, footer, .Footer, .CreatorEntrance, .Question-sideColumnAdContainer) *)
+  ))
+) {
+  :is(.Question-sideColumn, .QuestionPage [data-za-detail-view-path-module="RightSideBar"]) {
+    display: none !important;
+  }
+
+  &[data-sudu-center-question] {
+    --sudu-reading-gutter: clamp(12px, 2vw, 20px);
+    --sudu-frame-width: calc(var(--sudu-reading-width, 1040px) + 2 * var(--sudu-reading-gutter));
+
+    /* The server sends the column before the second spacer, right rail
+       and analytics attributes. Give it both gutters from the first frame. */
+    div:has(> aside):has(> div > div > main.App-main .QuestionPage) {
+      box-sizing: border-box;
+      padding-inline: var(--sudu-gap, 40px);
+      > div:empty { flex: 0 0 0px !important; }
+    }
+
+    div:has(> div > main.App-main .QuestionPage) {
+      margin-inline: auto;
+      width: var(--sudu-frame-width) !important;
+      flex: 0 1 var(--sudu-frame-width) !important;
+      min-width: 0 !important;
+    }
+  }
+
+  /* The floating title lives in the site header outside the reading column.
+     Use its content width to exclude the scrollbar and keep both edges aligned. */
+  &[data-sudu-center-question][data-sudu-hide-nav] .LeanAppHeaderBar:has(.PageHeader h1) {
+    container-type: inline-size;
+
+    > div > div:has(.PageHeader h1) {
+      --sudu-title-width: calc(min(var(--sudu-reading-width),
+        100cqi - 2 * var(--sudu-gap, 40px) - 2 * var(--sudu-reading-gutter)) - 2 * var(--sudu-card-edge, 0px));
+      width: var(--sudu-title-width) !important;
+      left: calc((100cqi - var(--sudu-title-width)) / 2) !important;
+      right: auto !important;
+    }
+
+    .PageHeader div:has(> h1) {
+      margin-inline-end: 16px;
+    }
+  }
+
+  &[data-sudu-center-question] .QuestionPage {
+    > :is([data-za-detail-view-path-module="QuestionDescription"], div:has(> h1)) {
+      box-sizing: border-box;
+      width: min(var(--sudu-reading-width), calc(100% - 2 * var(--sudu-reading-gutter))) !important;
+      margin-inline: auto !important;
+      padding-inline: var(--sudu-inset, 0px) !important;
+    }
+
+    /* The editor mount between the title and the answers owns two dividers. */
+    > :is([data-za-detail-view-path-module="QuestionDescription"], div:has(> h1)) + div:has(> .AnswerFormPortalContainer) {
+      width: min(var(--sudu-reading-width), calc(100% - 2 * var(--sudu-reading-gutter)));
+      margin-inline: auto;
+
+      > div:empty {
+        margin-inline: 0;
+      }
+    }
+
+    > div > div:has(> .Question-mainColumn, > .ListShortcut > .Question-mainColumn) {
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: var(--sudu-reading-width) !important;
+      min-width: 0 !important;
+      padding-inline: 0 !important;
+    }
+
+    > div:has(> div > .Question-mainColumn, > div > .ListShortcut > .Question-mainColumn),
+    :is(
+      .QuestionHeader-content, .QuestionHeader-footer-inner, .Question-main,
+      :has(> :is(.Question-sideColumn, [data-za-detail-view-path-module="RightSideBar"]))
+    ) {
+      box-sizing: border-box;
+      width: min(100%, var(--sudu-frame-width)) !important;
+      max-width: 100% !important;
+      margin-inline: auto !important;
+      padding-inline: var(--sudu-reading-gutter) !important;
+      grid-template-columns: minmax(0, 1fr) !important;
+      justify-content: center;
+    }
+
+    .QuestionHeader-content {
+      flex-wrap: wrap;
+    }
+
+    :is(
+      .QuestionHeader-main, .Question-mainColumn,
+      :has(> .Question-mainColumn):not(:has(> :is(.Question-sideColumn, [data-za-detail-view-path-module="RightSideBar"])))
+    ) {
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: var(--sudu-reading-width, 1040px) !important;
+      min-width: 0 !important;
+      margin-inline: auto !important;
+    }
+
+    /* Keep the site's title and answer padding. Only give the stats
+       their own row when there is no longer room beside the title. */
+    .QuestionHeader-content:has(> .QuestionHeader-side) > .QuestionHeader-main {
+      flex: 1 1 min(100%, 500px);
+      width: auto !important;
+      margin-inline: 0 !important;
+    }
+
+    .QuestionHeader-content > .QuestionHeader-side {
+      flex: 0 0 auto;
+      max-width: 100%;
+      margin-inline-start: auto;
+    }
+
+    .QuestionHeader-footer-main {
+      flex-wrap: wrap;
+    }
+
+    .Question-mainColumn :is(.RichText, .RichContent-inner) :is(pre, figure, img, video, iframe) {
+      max-inline-size: 100%;
+    }
+
+    .Question-mainColumn :is(.RichText, .RichContent-inner) pre {
+      overflow-x: auto;
+    }
+  }
+}
+
+/* Zhihu caches both the fixed bar and its placeholder in inline pixels.
+   The in-flow placeholder retains the site's margins at every width. */
+@supports (anchor-scope: --sudu-action-slot) {
+  html:is([data-sudu-keep-position], [data-sudu-center-question], [data-sudu-github-style], [data-sudu-hide-article-sidebar],
+    [data-sudu-hide-home-sidebar], [data-sudu-hide-search-sidebar], [data-sudu-hide-nav])
+    :is(.Question-mainColumn, .Post-Main, .Topstory-mainColumn, .SearchMain) :has(> .RichContent-actions.is-fixed + .Sticky--holder) {
+    anchor-scope: --sudu-action-slot;
+
+    > .RichContent-actions.is-fixed + .Sticky--holder {
+      anchor-name: --sudu-action-slot;
+      width: auto !important;
+    }
+
+    > .RichContent-actions.is-fixed {
+      position-anchor: --sudu-action-slot;
+      /* The placeholder supplies horizontal geometry even when it is offscreen. */
+      position-visibility: always;
+      left: anchor(left) !important;
+      width: anchor-size(width) !important;
+    }
+  }
+
+  /* In Zhihu's plain layout the in-flow actions have no horizontal inset,
+     but their holder still has a negative card margin. Match the real bar. */
+  html[data-sudu-keep-position]:not([data-sudu-github-style])
+    .Question-mainColumn .AnswerItem .RichContent-actions.is-fixed + .Sticky--holder {
+    margin-inline: 0 !important;
+  }
+}
+
+/* Keep the floating return button clear of the rightmost collapse control. */
+@media (max-width: 1500px) {
+  html[data-sudu-center-question]:has(.Question-mainColumn .ContentItem-actions.is-fixed)
+    .CornerButtons--kanshan:has(button[aria-label="回到顶部"]) {
+    right: 8px !important;
+    bottom: 64px !important;
+  }
+}
+
+figure[data-sudu-image-size]:not([data-sudu-image-fold]:not([data-sudu-image-open])) img {
+  max-inline-size: min(100%, var(--sudu-natural-width)) !important;
+  block-size: auto !important;
+  margin-inline: auto !important;
+}
+
+figure[data-sudu-image-fold]:not([data-sudu-image-open]):has(> .sudu-image-toggle) img {
+  max-inline-size: min(100%, 176px) !important;
+  max-block-size: 104px !important;
+  inline-size: auto !important;
+  block-size: auto !important;
+  object-fit: contain;
+  margin-inline: auto !important;
+}
+
+figure[data-sudu-image-fold]:not([data-sudu-image-open]):has(> .sudu-image-toggle) > :is(div, a, picture):has(img) {
+  inline-size: auto !important;
+  block-size: auto !important;
+  aspect-ratio: auto !important;
+  padding-block: 0 !important;
+}
+
+figure[data-sudu-image-fold] > .sudu-image-toggle {
+  display: block;
+  margin: 6px auto;
+  padding: 3px 9px;
+  color: var(--sudu-ink, #28323d);
+  background: var(--sudu-panel, #f3f5f7);
+  border: 1px solid var(--sudu-line, #cbd3dc);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Stay inside the expanded figure and clear of the fixed answer actions.
+   A short image keeps the ordinary button below it. */
+figure[data-sudu-image-open][data-sudu-image-tall] > .sudu-image-toggle {
+  position: sticky;
+  bottom: 72px;
+  /* Put the control outside the pixels of the picture when the column is wide. */
+  margin-inline-end: max(6px, (100% - var(--sudu-natural-width, 100%)) / 2 - 84px);
+  z-index: 1;
+  box-shadow: 0 1px 4px #14284420;
+}
+
+html[data-theme="dark"] figure[data-sudu-image-fold] > .sudu-image-toggle {
+  color: var(--sudu-ink, #e3edf5);
+  background: var(--sudu-panel, #26303a);
+  border-color: var(--sudu-line, #4a5664);
+}
+
+.sudu-image-toggle:focus-visible {
+  outline: 2px solid #498fe4;
+  outline-offset: 2px;
+}

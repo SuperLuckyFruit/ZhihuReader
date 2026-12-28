@@ -1,0 +1,17 @@
+.DS_Store
+._*
+Thumbs.db
+__MACOSX/
+.idea/
+.vscode/
+*.swp
+*.log
+.env
+.env.*
+*.key
+*.pem
+*.crx
+*.zip
+__pycache__/
+node_modules/
+dist/

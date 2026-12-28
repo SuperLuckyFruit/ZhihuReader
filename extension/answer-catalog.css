@@ -1,0 +1,166 @@
+/* Substitute the control only after a usable outline has been built. */
+.Question-mainColumn .AnswerItem .RichContent-inner:has(> .sudu-toc) {
+  position: relative;
+
+  .Catalog { display: none !important; }
+}
+
+.sudu-toc[inert] { visibility: hidden; }
+.Question-mainColumn .RichContent.is-collapsed .sudu-toc { display: none; }
+
+/* At 1024px the native shell still reserves 1042px. Reclaim only the
+   outer gutters when the outline falls back to the top of the answer. */
+@media (max-width: 1080px) {
+  html:not([data-sudu-github-style]) div:has(> aside):has(> div > div > main.App-main .QuestionPage .sudu-toc) {
+    min-width: 0 !important;
+    > div:has(> div > main.App-main) { min-width: 0 !important; flex-shrink: 1 !important; }
+    > div:empty:has(+ aside), > div:has(> div > main.App-main) + div:empty { width: 16px !important; }
+  }
+}
+
+.sudu-toc-back { display: none; }
+
+/* Use a generated label so the original chapter text and its anchor stay intact. */
+html[data-sudu-catalog-return] .RichContent-inner:has(> .sudu-toc:not([data-side])) .sudu-toc-back {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 12px;
+  padding: 1px 7px;
+  background: transparent;
+  color: var(--sudu-link, #3676b8);
+  font: 500 12px/20px system-ui, sans-serif;
+  border: 1px solid var(--sudu-line, #bdc7d2);
+  border-radius: 5px;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  &::before { content: "↑ " attr(aria-label); }
+  &:hover { background-color: var(--sudu-label, #e9f2fc); }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}
+
+[data-sudu-heading-focus]:focus:not(:focus-visible) { outline: none; }
+
+.sudu-toc {
+  --toc-paper: var(--sudu-paper, #fff);
+  --toc-panel: var(--sudu-panel, #f6f8fa);
+  --toc-ink: var(--sudu-ink, #24292f);
+  --toc-muted: var(--sudu-muted, #576574);
+  --toc-line: var(--sudu-line, #d8dee4);
+  --toc-link: var(--sudu-link, #175a99);
+  --toc-active: var(--sudu-label, #e9f2fc);
+  box-sizing: border-box;
+  margin: 0 0 12px;
+  text-align: left;
+  color: var(--toc-ink);
+  font: 14px/1.5 var(--sudu-font, system-ui, sans-serif);
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    box-sizing: border-box;
+    padding: 6px 11px;
+    color: var(--toc-muted);
+    background: var(--toc-paper);
+    border: 1px solid var(--toc-line);
+    border-radius: 7px;
+    font-weight: 550;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+    pointer-events: auto;
+  }
+
+  summary::before {
+    content: "";
+    width: 14px;
+    height: 12px;
+    background: repeating-linear-gradient(currentColor 0 2px, transparent 2px 5px);
+    mask: linear-gradient(to right, #000 2px, transparent 2px 4px, #000 4px);
+  }
+
+  summary::after {
+    content: "";
+    margin: -3px 2px 0 1px;
+    width: 6px;
+    height: 6px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+
+  details[open] summary::after { transform: rotate(225deg); margin-top: 3px; }
+  details[open] summary, summary:hover { color: var(--toc-link); background: var(--toc-panel); }
+
+  ol {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    border-inline-start: 1px solid var(--toc-line);
+    max-height: min(42vh, 380px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    pointer-events: auto;
+  }
+
+  li { margin: 0; padding: 0; }
+
+  button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    border: 0;
+    border-inline-start: 2px solid transparent;
+    border-radius: 0 5px 5px 0;
+    padding: 7px 8px;
+    font: inherit;
+    text-align: left;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    text-wrap: balance;
+    color: var(--toc-muted);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  button:hover { color: var(--toc-link); background: var(--toc-panel); }
+  button[aria-current] {
+    color: var(--toc-link);
+    background: var(--toc-active);
+    border-inline-start-color: currentColor;
+    font-weight: 550;
+  }
+
+  :is(summary, button):focus-visible {
+    outline: 2px solid var(--toc-link);
+    outline-offset: -2px;
+  }
+
+  /* With insufficient space the default is a disclosure in normal flow. */
+  &[data-side] {
+    position: absolute;
+    right: calc(100% + var(--sudu-toc-offset));
+    inset-block: 0;
+    width: var(--sudu-toc-width);
+    margin: 0;
+    pointer-events: none;
+    font-size: 13px;
+
+    details { position: sticky; top: 84px; }
+    summary { margin-inline-start: auto; font-size: 14px; }
+    ol { max-height: max(64px, 100dvh - 220px); }
+    button:hover { background-color: var(--toc-paper); }
+  }
+}
+
+html[data-theme="dark"]:not([data-sudu-github-style]) .sudu-toc {
+  --toc-paper: #1b222a;
+  --toc-panel: #202a34;
+  --toc-ink: #e4edf5;
+  --toc-muted: #aebdcb;
+  --toc-line: #3c4a58;
+  --toc-link: #8fc7ff;
+  --toc-active: #21394e;
+}
